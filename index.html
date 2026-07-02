@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Workflow Board Generator</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+
+        <h1>Workflow Board Generator</h1>
+
+        <p>
+            Generate AI-ready prompts for creating professional workflow boards
+            for Trello, Jira, ClickUp, Notion, Asana, Lovable and more.
+        </p>
+
+    </header>
+
+    <!-- Main -->
+
+    <main class="container">
+
+        <!-- Left Card -->
+
+        <section class="form-card">
+
+            <h2>Workflow Configuration</h2>
+
+            <!-- Project Name -->
+
+            <div class="form-group">
+
+                <label for="projectName">Project Name *</label>
+
+                <input
+                    type="text"
+                    id="projectName"
+                    placeholder="Example: E-Commerce Website">
+
+            </div>
+
+            <!-- Platform -->
+
+            <div class="form-group">
+
+                <label for="platform">Board Platform</label>
+
+                <select id="platform">
+
+                    <option>Trello</option>
+
+                    <option>ClickUp</option>
+
+                    <option>Jira</option>
+
+                    <option>Asana</option>
+
+                    <option>Monday.com</option>
+
+                    <option>Notion</option>
+
+                    <option>Google Tasks</option>
+
+                    <option>Lovable</option>
+
+                </select>
+
+            </div>
+
+            <!-- Project Type -->
+
+            <div class="form-group">
+
+                <label for="projectType">Project Type</label>
+
+                <select id="projectType">
+
+                    <option>Software Development</option>
+
+                    <option>Website Development</option>
+
+                    <option>Mobile App</option>
+
+                    <option>Marketing Campaign</option>
+
+                    <option>Research Project</option>
+
+                    <option>Student Project</option>
+
+                    <option>HR Recruitment</option>
+
+                    <option>Business Process</option>
+
+                    <option>Sales Pipeline</option>
+
+                </select>
+
+            </div>
+
+            <!-- Team Size -->
+
+            <div class="form-group">
+
+                <label for="teamSize">Team Size</label>
+
+                <select id="teamSize">
+
+                    <option>Individual</option>
+
+                    <option>2–5 Members</option>
+
+                    <option>5–10 Members</option>
+
+                    <option>10+ Members</option>
+
+                </select>
+
+            </div>
+
+            <!-- Complexity -->
+
+            <div class="form-group">
+
+                <label for="complexity">Workflow Complexity</label>
+
+                <select id="complexity">
+
+                    <option>Simple</option>
+
+                    <option>Standard</option>
+
+                    <option>Advanced</option>
+
+                </select>
+
+            </div>
+
+            <!-- Workflow Stages -->
+
+            <div class="form-group">
+
+                <label for="stages">Workflow Stages</label>
+
+                <textarea
+                    id="stages"
+                    rows="4">Backlog, To Do, In Progress, Review, Testing, Completed</textarea>
+
+            </div>
+
+            <!-- Output Format -->
+
+            <div class="form-group">
+
+                <label for="outputFormat">Output Format</label>
+
+                <select id="outputFormat">
+
+                    <option>Markdown</option>
+
+                    <option>Plain Text</option>
+
+                    <option>JSON</option>
+
+                    <option>Table</option>
+
+                </select>
+
+            </div>
+
+            <!-- Options -->
+
+            <div class="checkbox-group">
+
+                <label>
+                    <input type="checkbox" id="sampleCards" checked>
+                    Include Sample Task Cards
+                </label>
+
+                <label>
+                    <input type="checkbox" id="labels" checked>
+                    Include Labels
+                </label>
+
+                <label>
+                    <input type="checkbox" id="priorities" checked>
+                    Include Priorities
+                </label>
+
+                <label>
+                    <input type="checkbox" id="dueDates" checked>
+                    Include Due Dates
+                </label>
+
+                <label>
+                    <input type="checkbox" id="assignees" checked>
+                    Include Assignees
+                </label>
+
+                <label>
+                    <input type="checkbox" id="checklists" checked>
+                    Include Checklists
+                </label>
+
+            </div>
+
+            <!-- Buttons -->
+
+            <div class="button-group">
+
+                <button id="generateBtn">
+                    Generate Prompt
+                </button>
+
+                <button id="copyBtn">
+                    Copy Prompt
+                </button>
+
+                <button id="downloadTxtBtn">
+                    Download TXT
+                </button>
+
+                <button id="downloadMdBtn">
+                    Download MD
+                </button>
+
+                <button id="resetBtn">
+                    Reset
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Right Card -->
+
+        <section class="output-card">
+
+            <h2>Generated Prompt</h2>
+
+            <textarea
+                id="output"
+                readonly
+                placeholder="Your AI prompt will appear here..."></textarea>
+
+        </section>
+
+    </main>
+<!-- README SECTION -->
+
+<section class="readme-section">
+
+    <h2>Project Documentation</h2>
+
+    <h3>Deliverable</h3>
+
+    <p>
+        A working prompt-generator tool that accepts user inputs,
+        generates an AI-ready workflow board prompt,
+        allows copying the prompt,
+        and supports downloading it as a TXT file.
+    </p>
+
+    <h3>Why These Input Fields?</h3>
+
+    <ul>
+        <li>Project Name identifies the workflow.</li>
+        <li>Board Platform customizes the prompt for Trello, Jira, Notion, etc.</li>
+        <li>Project Type ensures relevant workflow examples.</li>
+        <li>Team Size adjusts the workflow for collaboration.</li>
+        <li>Workflow Complexity controls the level of detail.</li>
+        <li>Workflow Stages allow users to customize the process.</li>
+        <li>Optional checkboxes add realistic workflow features.</li>
+        <li>Output Format lets users choose the AI response format.</li>
+    </ul>
+
+    <h3>Prompt Structure</h3>
+
+    <p>
+        The generated prompt follows a structured format:
+    </p>
+
+<pre>
+Role
+↓
+
+Project Details
+↓
+
+Workflow Configuration
+↓
+
+Requirements
+↓
+
+Output Format
+</pre>
+
+    <p>
+        This structure helps AI tools generate consistent and organized workflow boards.
+    </p>
+
+    <h3>Recommended AI Tools</h3>
+
+    <table>
+
+        <tr>
+
+            <th>Tool</th>
+
+            <th>Reason</th>
+
+        </tr>
+
+        <tr>
+
+            <td>ChatGPT</td>
+
+            <td>Excellent structured workflow generation.</td>
+
+        </tr>
+
+        <tr>
+
+            <td>Gemini</td>
+
+            <td>Good for collaborative planning.</td>
+
+        </tr>
+
+        <tr>
+
+            <td>Claude</td>
+
+            <td>Produces detailed project documentation.</td>
+
+        </tr>
+
+        <tr>
+
+            <td>Lovable</td>
+
+            <td>Can transform prompts into interactive applications.</td>
+
+        </tr>
+
+    </table>
+
+    <h3>Sample Run</h3>
+
+    <p><strong>Input</strong></p>
+
+<pre>
+Project Name: E-Commerce Website
+
+Platform: Trello
+
+Project Type: Website Development
+
+Team Size: 5–10 Members
+
+Workflow: Standard
+</pre>
+
+    <p><strong>Generated Prompt</strong></p>
+
+<pre>
+Act as an Agile Project Manager.
+
+Create a Workflow Board for an E-Commerce Website using Trello.
+
+Include:
+• Backlog
+• To Do
+• In Progress
+• Review
+• Testing
+• Completed
+
+Generate realistic task cards with priorities,
+labels, assignees, due dates,
+and checklists.
+</pre>
+
+    <p><strong>Expected AI Output</strong></p>
+
+    <p>
+        The AI generates a complete Trello-style workflow board
+        with realistic columns, sample tasks, labels,
+        priorities, due dates, and checklists.
+    </p>
+
+</section>
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+
+            Project By SRIPRIYA
+
+            <br>
+
+            AI Prompt Engineering Practice
+
+        </p>
+
+    </footer>
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
